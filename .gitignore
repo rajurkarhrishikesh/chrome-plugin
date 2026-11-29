@@ -1,0 +1,24 @@
+# Dependencies and build output
+node_modules/
+extension/dist/
+extension/release/
+extension/public/engine/
+extension/e2e-artifacts/
+*.tsbuildinfo
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Go
+backend/bin/
+*.exe
+*.test
+coverage.out
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

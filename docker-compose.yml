@@ -1,0 +1,22 @@
+# Optional local PostgreSQL for the backend:
+#   docker compose up -d
+#   DATABASE_URL=postgres://reviewlens:reviewlens@localhost:5432/reviewlens?sslmode=disable
+# Migrations are applied automatically when the backend starts.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: reviewlens
+      POSTGRES_PASSWORD: reviewlens
+      POSTGRES_DB: reviewlens
+    ports:
+      - "5432:5432"
+    volumes:
+      - reviewlens-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reviewlens"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  reviewlens-pg:
